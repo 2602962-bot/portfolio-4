@@ -1,0 +1,2329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Muhammad Afeef – Isometric Architectural Archipelago</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cinzel:wght@600;700;800&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg-sky: #0e161d;
+  --panel: rgba(20, 27, 34, 0.92);
+  --panel-solid: #161e26;
+  --panel-elevated: #1e2833;
+  --ivory: #f5efe2;
+  --muted: #b5aa96;
+  --gold: #d9a74a;
+  --gold-bright: #f7d98c;
+  --gold-dark: #8a621c;
+  --teal: #2ea89b;
+  --teal-bright: #5ce0d2;
+  --crimson: #8f2d38;
+  --border: rgba(217, 167, 74, 0.32);
+  --border-strong: rgba(247, 217, 140, 0.65);
+  --shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  background: var(--bg-sky);
+  color: var(--ivory);
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  line-height: 1.58;
+  user-select: none;
+}
+
+h1, h2, h3 {
+  font-family: 'Cinzel', Georgia, serif;
+  margin: 0;
+  line-height: 1.15;
+  letter-spacing: 0.02em;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+/* Fullscreen Isometric World Canvas */
+#world {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  z-index: 0;
+  cursor: grab;
+}
+
+#world:active {
+  cursor: grabbing;
+}
+
+/* Top-Left Architectural Plaque */
+.plaque {
+  position: fixed;
+  top: max(16px, env(safe-area-inset-top, 16px));
+  left: 16px;
+  z-index: 20;
+  background: var(--panel);
+  backdrop-filter: blur(14px);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 13px 18px;
+  box-shadow: var(--shadow), inset 0 1px 0 rgba(247, 217, 140, 0.16);
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  max-width: calc(100vw - 32px);
+}
+
+.plaque-top {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+
+.crest {
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #a63440, #5c1922);
+  border: 1px solid var(--gold);
+  display: grid;
+  place-items: center;
+  font-family: 'Cinzel Decorative', serif;
+  font-weight: 900;
+  font-size: 13px;
+  color: var(--gold-bright);
+  box-shadow: 0 3px 10px rgba(0,0,0,0.4);
+  flex-shrink: 0;
+}
+
+.plaque-title {
+  font-family: 'Cinzel', serif;
+  font-weight: 800;
+  font-size: 16px;
+  color: var(--gold-bright);
+  background: none;
+  border: 0;
+  padding: 0;
+  text-align: left;
+}
+
+.plaque-sub {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 11.5px;
+  color: var(--teal-bright);
+  background: rgba(46, 168, 155, 0.12);
+  border: 1px solid rgba(92, 224, 210, 0.28);
+  padding: 3px 10px;
+  border-radius: 99px;
+  align-self: flex-start;
+  margin-top: 2px;
+}
+
+.status-pill i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--teal-bright);
+  box-shadow: 0 0 8px var(--teal-bright);
+  animation: pulseDot 2s infinite;
+}
+
+@keyframes pulseDot {
+  50% { opacity: 0.35; transform: scale(0.75); }
+}
+
+/* Travel Status Banner */
+.travel-banner {
+  position: fixed;
+  top: max(16px, env(safe-area-inset-top, 16px));
+  left: 50%;
+  transform: translateX(-50%) translateY(-14px);
+  z-index: 25;
+  background: rgba(20, 27, 34, 0.94);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--gold);
+  border-radius: 99px;
+  padding: 8px 18px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12.5px;
+  color: var(--gold-bright);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.65);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+  white-space: nowrap;
+}
+
+.travel-banner.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+.travel-bar {
+  width: 74px;
+  height: 5px;
+  background: rgba(255,255,255,0.12);
+  border-radius: 99px;
+  overflow: hidden;
+}
+
+.travel-bar i {
+  display: block;
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--gold), var(--gold-bright));
+  transition: width 0.08s linear;
+}
+
+/* Top-Right HUD Controls + Radar Mini-Map */
+.hud-right {
+  position: fixed;
+  top: max(16px, env(safe-area-inset-top, 16px));
+  right: 16px;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+}
+
+.cam-controls {
+  display: flex;
+  gap: 6px;
+  background: var(--panel);
+  backdrop-filter: blur(14px);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 5px;
+  box-shadow: var(--shadow);
+}
+
+.cam-btn {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid transparent;
+  border-radius: 7px;
+  padding: 7px 10px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ivory);
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  transition: all 0.2s ease;
+}
+
+.cam-btn:hover {
+  background: rgba(217, 167, 74, 0.16);
+  border-color: var(--border);
+  color: var(--gold-bright);
+}
+
+.cam-btn.active {
+  background: rgba(217, 167, 74, 0.24);
+  border-color: var(--gold);
+  color: var(--gold-bright);
+}
+
+.minimap-card {
+  background: var(--panel);
+  backdrop-filter: blur(14px);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 8px;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.minimap-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: 'Cinzel', serif;
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--gold);
+  padding: 0 3px;
+}
+
+#minimap {
+  width: 156px;
+  height: 156px;
+  border-radius: 8px;
+  background: #0b141a;
+  border: 1px solid rgba(217, 167, 74, 0.24);
+  cursor: pointer;
+  display: block;
+}
+
+/* Inspector Drawer */
+.drawer {
+  position: fixed;
+  top: 235px;
+  right: 16px;
+  bottom: 84px;
+  width: min(440px, calc(100vw - 32px));
+  z-index: 18;
+  background: var(--panel);
+  backdrop-filter: blur(18px);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  box-shadow: var(--shadow), inset 0 1px 0 rgba(247, 217, 140, 0.14);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
+  user-select: text;
+}
+
+.drawer.collapsed {
+  transform: translateX(calc(100% + 28px));
+  opacity: 0;
+  pointer-events: none;
+}
+
+.drawer-header {
+  padding: 16px 20px 12px;
+  border-bottom: 1px solid rgba(217, 167, 74, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: linear-gradient(180deg, rgba(217, 167, 74, 0.08), transparent);
+}
+
+.drawer-kicker {
+  font-family: 'Cinzel', serif;
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.drawer-close {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 7px;
+  padding: 4px 10px;
+  font-size: 12px;
+  color: var(--muted);
+  transition: 0.2s;
+}
+
+.drawer-close:hover {
+  color: var(--gold-bright);
+  border-color: var(--gold);
+}
+
+.drawer-body {
+  padding: 20px;
+  overflow-y: auto;
+  flex: 1;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) transparent;
+}
+
+.drawer-body::-webkit-scrollbar {
+  width: 5px;
+}
+
+.drawer-body::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 3px;
+}
+
+.sec {
+  display: none;
+  animation: fadeUp 0.4s ease;
+}
+
+.sec.active {
+  display: block;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.sec h1 {
+  font-size: clamp(24px, 3vw, 31px);
+  color: var(--ivory);
+  margin-bottom: 8px;
+}
+
+.sec h2 {
+  font-size: 24px;
+  color: var(--ivory);
+  margin-bottom: 6px;
+}
+
+.gold-accent {
+  color: var(--gold-bright);
+}
+
+.typed {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-style: italic;
+  font-weight: 600;
+  font-size: 22px;
+  min-height: 32px;
+  color: var(--teal-bright);
+  margin-bottom: 8px;
+}
+
+.typed::after {
+  content: "";
+  display: inline-block;
+  width: 2px;
+  height: 0.9em;
+  background: var(--teal-bright);
+  margin-left: 4px;
+  vertical-align: -2px;
+  animation: blink 1s steps(2) infinite;
+}
+
+@keyframes blink { 50% { opacity: 0; } }
+
+.lead, .sec-sub {
+  color: var(--muted);
+  font-size: 14.5px;
+  margin: 0 0 18px;
+}
+
+.btns {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 22px;
+}
+
+.btn {
+  padding: 10px 18px;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 13px;
+  border: 1px solid transparent;
+  transition: all 0.25s ease;
+}
+
+.btn.primary {
+  background: linear-gradient(135deg, #9e2f3b, #691b24);
+  border-color: var(--gold);
+  color: var(--gold-bright);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+}
+
+.btn.primary:hover {
+  border-color: var(--gold-bright);
+  transform: translateY(-1px);
+  box-shadow: 0 8px 22px rgba(217, 167, 74, 0.25);
+}
+
+.btn.ghost {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: var(--border);
+  color: var(--ivory);
+}
+
+.btn.ghost:hover {
+  border-color: var(--gold);
+  color: var(--gold-bright);
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(217, 167, 74, 0.2);
+}
+
+.stat-box {
+  background: rgba(12, 17, 22, 0.65);
+  border: 1px solid rgba(217, 167, 74, 0.2);
+  border-radius: 9px;
+  padding: 10px;
+}
+
+.stat-box b {
+  font-family: 'Cinzel', serif;
+  font-size: 23px;
+  color: var(--gold-bright);
+  display: block;
+}
+
+.stat-box span {
+  font-size: 11.5px;
+  color: var(--muted);
+  display: block;
+  line-height: 1.3;
+}
+
+/* Work Master-Detail inside Drawer */
+.plist {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.item {
+  text-align: left;
+  background: rgba(12, 17, 22, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 9px;
+  padding: 11px 14px;
+  transition: all 0.22s ease;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.item:hover {
+  border-color: var(--border);
+}
+
+.item.on {
+  border-color: var(--gold);
+  background: linear-gradient(90deg, rgba(143, 45, 56, 0.35), rgba(217, 167, 74, 0.1));
+}
+
+.item b {
+  display: block;
+  font-size: 14px;
+  color: var(--ivory);
+}
+
+.item.on b {
+  color: var(--gold-bright);
+}
+
+.item small {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.detail-card {
+  background: rgba(11, 16, 21, 0.8);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 16px;
+}
+
+.detail-card h3 {
+  font-size: 18px;
+  color: var(--gold-bright);
+  margin-bottom: 6px;
+}
+
+.detail-card p {
+  font-size: 13.5px;
+  color: var(--ivory);
+  margin: 0 0 12px;
+}
+
+.cs {
+  display: grid;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.cs div {
+  border-left: 2px solid var(--gold);
+  padding-left: 10px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.cs b {
+  display: block;
+  font-size: 10.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--teal-bright);
+  margin-bottom: 2px;
+}
+
+.tags span {
+  display: inline-block;
+  font-size: 11px;
+  padding: 3px 9px;
+  margin: 0 5px 5px 0;
+  border-radius: 99px;
+  background: rgba(217, 167, 74, 0.12);
+  border: 1px solid rgba(217, 167, 74, 0.3);
+  color: var(--gold-bright);
+}
+
+.result {
+  margin-top: 8px;
+  display: inline-block;
+  padding: 5px 11px;
+  border-radius: 6px;
+  background: rgba(46, 168, 155, 0.18);
+  border: 1px solid var(--teal);
+  color: var(--teal-bright);
+  font-weight: 700;
+  font-size: 12.5px;
+}
+
+/* Process Stepper */
+.steps {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.step {
+  text-align: left;
+  background: rgba(12, 17, 22, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 9px;
+  padding: 10px 12px;
+  transition: 0.2s;
+}
+
+.step b {
+  display: block;
+  font-family: 'Cinzel', serif;
+  font-size: 11px;
+  color: var(--gold);
+}
+
+.step.on {
+  border-color: var(--gold);
+  background: rgba(217, 167, 74, 0.15);
+}
+
+.step.on b {
+  color: var(--gold-bright);
+}
+
+/* Expertise Bars */
+.skill {
+  margin: 15px 0;
+}
+
+.skill .row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13.5px;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.skill .row span:last-child {
+  color: var(--gold-bright);
+}
+
+.bar {
+  height: 8px;
+  border-radius: 99px;
+  background: #0a0f14;
+  border: 1px solid rgba(217, 167, 74, 0.25);
+  overflow: hidden;
+}
+
+.bar i {
+  display: block;
+  height: 100%;
+  width: 0;
+  background: linear-gradient(90deg, var(--gold-dark), var(--gold), var(--gold-bright));
+  border-radius: 99px;
+  transition: width 1.1s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Services Accordions */
+.acc {
+  border: 1px solid rgba(217, 167, 74, 0.24);
+  border-radius: 9px;
+  background: rgba(12, 17, 22, 0.75);
+  margin-bottom: 10px;
+  overflow: hidden;
+}
+
+.acc.open {
+  border-color: var(--gold);
+}
+
+.acc-h {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 13px 15px;
+  background: none;
+  border: 0;
+  text-align: left;
+}
+
+.acc-h h3 {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 14.5px;
+  font-weight: 700;
+}
+
+.acc.open .acc-h h3 {
+  color: var(--gold-bright);
+}
+
+.chev {
+  width: 8px;
+  height: 8px;
+  border-right: 2px solid var(--gold);
+  border-bottom: 2px solid var(--gold);
+  transform: rotate(45deg);
+  transition: transform 0.3s;
+}
+
+.acc.open .chev {
+  transform: rotate(-135deg);
+}
+
+.acc-b {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.35s ease;
+}
+
+.acc.open .acc-b {
+  grid-template-rows: 1fr;
+}
+
+.acc-b > div {
+  overflow: hidden;
+}
+
+.acc-in {
+  padding: 0 15px 14px;
+  font-size: 13.5px;
+  color: var(--muted);
+}
+
+/* Contact Form */
+.form label {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--gold-bright);
+  margin-bottom: 6px;
+}
+
+.chips {
+  display: flex;
+  gap: 7px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+.chip {
+  padding: 6px 12px;
+  border-radius: 99px;
+  font-size: 12px;
+  background: rgba(12, 17, 22, 0.8);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: var(--muted);
+  transition: 0.2s;
+}
+
+.chip[aria-pressed="true"] {
+  background: rgba(143, 45, 56, 0.65);
+  border-color: var(--gold-bright);
+  color: var(--gold-bright);
+}
+
+.form input, .form textarea, .form select {
+  width: 100%;
+  padding: 10px 12px;
+  margin-bottom: 12px;
+  border-radius: 8px;
+  border: 1px solid rgba(217, 167, 74, 0.25);
+  background: #0b1015;
+  color: var(--ivory);
+  font: inherit;
+  font-size: 13.5px;
+}
+
+.form input:focus, .form textarea:focus, .form select:focus {
+  outline: none;
+  border-color: var(--gold-bright);
+}
+
+/* Bottom Spatial Waypoint Dock */
+.dock {
+  position: fixed;
+  bottom: max(16px, env(safe-area-inset-bottom, 16px));
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 22;
+  background: var(--panel);
+  backdrop-filter: blur(16px);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 6px;
+  display: flex;
+  gap: 5px;
+  box-shadow: var(--shadow), inset 0 1px 0 rgba(247, 217, 140, 0.14);
+  max-width: calc(100vw - 24px);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.dock::-webkit-scrollbar {
+  display: none;
+}
+
+.dock button {
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  padding: 8px 13px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--muted);
+  transition: all 0.25s ease;
+}
+
+.dock button b {
+  font-family: 'Cinzel', serif;
+  font-size: 11px;
+  color: var(--gold);
+}
+
+.dock button:hover {
+  color: var(--ivory);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.dock button.active {
+  color: var(--gold-bright);
+  background: linear-gradient(180deg, rgba(143, 45, 56, 0.55), rgba(217, 167, 74, 0.14));
+  border-color: var(--gold);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
+}
+
+.dock button.active b {
+  color: var(--gold-bright);
+}
+
+/* Responsive Adjustments */
+@media (max-width: 900px) {
+  .minimap-card {
+    display: none;
+  }
+  .drawer {
+    top: auto;
+    left: 12px;
+    right: 12px;
+    bottom: 74px;
+    width: auto;
+    max-height: 46vh;
+  }
+  .drawer.collapsed {
+    transform: translateY(calc(100% + 90px));
+  }
+  .plaque {
+    padding: 9px 13px;
+  }
+  .plaque-sub {
+    display: none;
+  }
+}
+</style>
+</head>
+<body>
+
+<canvas id="world"></canvas>
+
+<!-- Top-Left Identity Plaque -->
+<header class="plaque">
+  <div class="plaque-top">
+    <div class="crest" aria-hidden="true">MA</div>
+    <div>
+      <button class="plaque-title" id="brandBtn">Muhammad Afeef</button>
+      <div class="plaque-sub">Web designer &amp; developer</div>
+    </div>
+  </div>
+  <span class="status-pill"><i></i>Open for new projects</span>
+</header>
+
+<!-- En-Route Travel Indicator -->
+<div class="travel-banner" id="travelBanner" role="status" aria-live="polite">
+  <span id="travelText">Travelling along the cobblestone highway...</span>
+  <span class="travel-bar"><i id="travelBar"></i></span>
+</div>
+
+<!-- Top-Right Camera & Radar Mini-Map -->
+<aside class="hud-right">
+  <div class="cam-controls">
+    <button class="cam-btn" id="zoomInBtn" title="Zoom In">+</button>
+    <button class="cam-btn" id="zoomOutBtn" title="Zoom Out">&minus;</button>
+    <button class="cam-btn" id="overviewBtn" title="View Entire Archipelago">Map View</button>
+    <button class="cam-btn active" id="toggleDrawerBtn" title="Toggle Inspector Panel">Panel</button>
+  </div>
+  <div class="minimap-card">
+    <div class="minimap-head">
+      <span>Archipelago Chart</span>
+      <span>56&times;56</span>
+    </div>
+    <canvas id="minimap" width="156" height="156" title="Click anywhere on the chart to travel"></canvas>
+  </div>
+</aside>
+
+<!-- Architectural Inspector Drawer -->
+<aside class="drawer" id="drawer">
+  <div class="drawer-header">
+    <span class="drawer-kicker" id="drawerKicker">District 01 &bull; Central Citadel</span>
+    <button class="drawer-close" id="closeDrawerBtn">Hide</button>
+  </div>
+  <div class="drawer-body" id="drawerBody">
+    <!-- 01 HOME -->
+    <section class="sec active" data-district="0">
+      <h1>I build websites<br>people <span class="gold-accent">enjoy using.</span></h1>
+      <div class="typed" id="typed"></div>
+      <p class="lead">I’m a freelance web designer and developer. I help small businesses get a fast, good-looking website.</p>
+      <div class="btns">
+        <button class="btn primary" data-go="1">See my work</button>
+        <button class="btn ghost" data-go="5">Start a project</button>
+      </div>
+      <div class="stats">
+        <div class="stat-box"><b data-count="5">0</b><span>Years of experience</span></div>
+        <div class="stat-box"><b data-count="40" data-plus>0</b><span>Websites launched</span></div>
+        <div class="stat-box"><b data-count="2">0</b><span>Days to reply</span></div>
+      </div>
+    </section>
+
+    <!-- 02 WORK -->
+    <section class="sec" data-district="1">
+      <h2>Selected <span class="gold-accent">work</span></h2>
+      <p class="sec-sub">Choose a project from the list—or click an exhibition pavilion in the Gallery courtyard—to inspect its details.</p>
+      <div class="plist" id="plist"></div>
+      <div class="detail-card" id="pdetail"></div>
+    </section>
+
+    <!-- 03 PROCESS -->
+    <section class="sec" data-district="2">
+      <h2>How I <span class="gold-accent">work</span></h2>
+      <p class="sec-sub">Hi, I’m Muhammad. I have five years of experience building websites for clients around the world.</p>
+      <div class="steps" id="steps"></div>
+      <div class="detail-card" id="sdetail"></div>
+    </section>
+
+    <!-- 04 EXPERTISE -->
+    <section class="sec" data-district="3">
+      <h2>My <span class="gold-accent">expertise</span></h2>
+      <p class="sec-sub">The areas I focus on—watch the four observatory obelisks rise to reflect each mastery rating.</p>
+      <div class="skill"><div class="row"><span>Design</span><span>95%</span></div><div class="bar"><i data-w="95"></i></div></div>
+      <div class="skill"><div class="row"><span>Front-end development</span><span>90%</span></div><div class="bar"><i data-w="90"></i></div></div>
+      <div class="skill"><div class="row"><span>Performance</span><span>85%</span></div><div class="bar"><i data-w="85"></i></div></div>
+      <div class="skill"><div class="row"><span>Responsive layout</span><span>98%</span></div><div class="bar"><i data-w="98"></i></div></div>
+    </section>
+
+    <!-- 05 SERVICES -->
+    <section class="sec" data-district="4">
+      <h2>My <span class="gold-accent">services</span></h2>
+      <p class="sec-sub">Open a service wing to see what it covers.</p>
+      <div class="acc open"><button class="acc-h"><h3>Website design</h3><i class="chev"></i></button><div class="acc-b"><div><div class="acc-in">A good-looking design built around your goals and your customers.</div></div></div></div>
+      <div class="acc"><button class="acc-h"><h3>Front-end development</h3><i class="chev"></i></button><div class="acc-b"><div><div class="acc-in">Fast, responsive pages built with HTML, CSS, and JavaScript.</div></div></div></div>
+      <div class="acc"><button class="acc-h"><h3>Site care (updates and fixes)</h3><i class="chev"></i></button><div class="acc-b"><div><div class="acc-in">Updates and fixes so your website stays fresh and working.</div></div></div></div>
+    </section>
+
+    <!-- 06 CONTACT -->
+    <section class="sec" data-district="5">
+      <h2>Let’s work <span class="gold-accent">together</span></h2>
+      <p class="sec-sub">Send me a message and I will reply within two working days.</p>
+      <div id="formWrap">
+        <form class="form" onsubmit="sendBrief(event)">
+          <label>I’m interested in</label>
+          <div class="chips" id="interest">
+            <button type="button" class="chip" aria-pressed="false">Website design</button>
+            <button type="button" class="chip" aria-pressed="false">Front-end development</button>
+            <button type="button" class="chip" aria-pressed="false">Site care</button>
+          </div>
+          <label for="when">Timeline</label>
+          <select id="when">
+            <option>Flexible</option>
+            <option>Within 1 month</option>
+            <option>1 to 3 months</option>
+          </select>
+          <input type="text" id="name" placeholder="Your name" required>
+          <input type="email" id="email" placeholder="Your email" required>
+          <textarea id="message" rows="3" placeholder="Your message" required></textarea>
+          <button class="btn primary" type="submit">Send message</button>
+        </form>
+      </div>
+    </section>
+  </div>
+</aside>
+
+<!-- Bottom Spatial Navigation Dock -->
+<nav class="dock" id="dock" aria-label="Archipelago Districts"></nav>
+
+<script>
+// ============================================================================
+// 1. PORTFOLIO DATA & UI LOGIC
+// ============================================================================
+const DISTRICTS = [
+  { id: 0, code: '01', name: 'Atrium', subtitle: 'Home • Central Citadel', x: 28, y: 28 },
+  { id: 1, code: '02', name: 'Gallery', subtitle: 'Work • Northern Cliffside', x: 27, y: 8 },
+  { id: 2, code: '03', name: 'Foundry', subtitle: 'Process • Western River Valley', x: 8, y: 27 },
+  { id: 3, code: '04', name: 'Observatory', subtitle: 'Expertise • Eastern Peak', x: 48, y: 25 },
+  { id: 4, code: '05', name: 'Guildhall', subtitle: 'Services • Southern Gardens', x: 26, y: 47 },
+  { id: 5, code: '06', name: 'Conservatory', subtitle: 'Contact • Glasshouse Island', x: 47, y: 47 }
+];
+
+const projects = [
+  {
+    n: 'Brew&Co Online Shop',
+    t: 'E-commerce',
+    d: 'A coffee shop website with a simple checkout.',
+    c: 'Make ordering quick for first-time customers.',
+    a: 'Clear product pages and a short, simple checkout.',
+    tags: ['HTML', 'CSS', 'JavaScript']
+  },
+  {
+    n: 'Lumen Photography',
+    t: 'Portfolio',
+    d: 'A portfolio website with big galleries and a booking form.',
+    c: 'Show large images without slowing the site.',
+    a: 'Responsive galleries with an easy booking form.',
+    tags: ['Design', 'Responsive layout']
+  },
+  {
+    n: 'FitTrack Landing Page',
+    t: 'Landing page',
+    d: 'A launch page that doubled sign-ups in one month.',
+    c: 'Turn launch visitors into sign-ups.',
+    a: 'A focused layout with fast load time and one clear call to action.',
+    tags: ['UI design', 'Performance'],
+    r: '2× sign-ups in 30 days'
+  }
+];
+
+const steps = [
+  ['Discover', 'We talk about your goals, your customers and what the website needs to do.'],
+  ['Design', 'I design the look and layout so the website is clear and easy to use.'],
+  ['Build', 'I build the website to be fast and to work well on every screen size.'],
+  ['Launch', 'I launch the website, check everything, and stay available for updates and fixes.']
+];
+
+let activeDistrict = 0;
+let activeProject = 0;
+let activeStep = 0;
+let countedStats = false;
+let skillAnimProgress = 0; // 0 to 1 for 3D observatory pillars
+let beaconWaveTime = 0;
+
+// Populate Dock
+const dock = document.getElementById('dock');
+DISTRICTS.forEach((d, idx) => {
+  const btn = document.createElement('button');
+  btn.innerHTML = `<b>${d.code}</b>${d.name}`;
+  btn.onclick = () => travelToDistrict(idx);
+  dock.appendChild(btn);
+});
+
+// Populate Projects
+const plist = document.getElementById('plist');
+const pdetail = document.getElementById('pdetail');
+projects.forEach((p, idx) => {
+  const btn = document.createElement('button');
+  btn.className = 'item';
+  btn.innerHTML = `<div><b>${p.n}</b><small>${p.t}</small></div><span style="color:var(--gold)">&#8594;</span>`;
+  btn.onclick = () => selectProject(idx);
+  plist.appendChild(btn);
+});
+
+function selectProject(idx) {
+  activeProject = idx;
+  const p = projects[idx];
+  [...plist.children].forEach((b, k) => b.classList.toggle('on', k === idx));
+  pdetail.innerHTML =
+    `<h3>${p.n}</h3>` +
+    `<p>${p.d}</p>` +
+    `<div class="cs"><div><b>Challenge</b>${p.c}</div><div><b>Approach</b>${p.a}</div></div>` +
+    `<div class="tags">${p.tags.map(t => `<span>${t}</span>`).join('')}</div>` +
+    (p.r ? `<div class="result">${p.r}</div>` : '');
+}
+selectProject(0);
+
+// Populate Process Steps
+const stepsEl = document.getElementById('steps');
+const sdetail = document.getElementById('sdetail');
+steps.forEach((s, idx) => {
+  const btn = document.createElement('button');
+  btn.className = 'step';
+  btn.innerHTML = `<b>0${idx + 1}</b>${s[0]}`;
+  btn.onclick = () => selectStep(idx);
+  stepsEl.appendChild(btn);
+});
+
+function selectStep(idx) {
+  activeStep = idx;
+  [...stepsEl.children].forEach((b, k) => b.classList.toggle('on', k === idx));
+  sdetail.innerHTML = `<h3>0${idx + 1}. ${steps[idx][0]}</h3><p>${steps[idx][1]}</p>`;
+}
+selectStep(0);
+
+// Accordions
+document.querySelectorAll('.acc-h').forEach(h => {
+  h.addEventListener('click', () => {
+    const acc = h.parentElement;
+    const wasOpen = acc.classList.contains('open');
+    acc.parentElement.querySelectorAll('.acc.open').forEach(x => x.classList.remove('open'));
+    if (!wasOpen) acc.classList.add('open');
+  });
+});
+
+// Interest Chips & Contact Form
+document.getElementById('interest').addEventListener('click', e => {
+  const chip = e.target.closest('.chip');
+  if (chip) chip.setAttribute('aria-pressed', chip.getAttribute('aria-pressed') !== 'true');
+});
+
+function sendBrief(e) {
+  e.preventDefault();
+  const name = document.getElementById('name').value.replace(/[<>&]/g, '');
+  const picks = [...document.querySelectorAll('#interest [aria-pressed=true]')].map(c => c.textContent);
+  document.getElementById('formWrap').innerHTML =
+    `<div class="detail-card" role="status">` +
+      `<h3 style="font-size:21px;margin-bottom:8px">Thank you, ${name}.</h3>` +
+      `<p>Your message was received.</p>` +
+      `<p style="color:var(--muted);font-size:13px">Interested in: <strong style="color:var(--ivory)">${picks.join(', ') || 'Not specified'}</strong></p>` +
+      `<p style="color:var(--muted);font-size:13px">Timeline: <strong style="color:var(--ivory)">${document.getElementById('when').value}</strong></p>` +
+      `<p style="color:var(--teal-bright);font-weight:600;margin-top:10px">I will reply within two working days.</p>` +
+    `</div>`;
+  beaconWaveTime = 1.0; // Trigger Conservatory signal pulse
+}
+
+// Drawer Toggle Controls
+const drawer = document.getElementById('drawer');
+const toggleDrawerBtn = document.getElementById('toggleDrawerBtn');
+const closeDrawerBtn = document.getElementById('closeDrawerBtn');
+
+function setDrawerOpen(open) {
+  drawer.classList.toggle('collapsed', !open);
+  toggleDrawerBtn.classList.toggle('active', open);
+}
+toggleDrawerBtn.onclick = () => setDrawerOpen(drawer.classList.contains('collapsed'));
+closeDrawerBtn.onclick = () => setDrawerOpen(false);
+
+// Typewriter Effect
+const words = ['Website design', 'Front-end development', 'Fast, friendly sites', 'Site care and fixes'];
+let wi = 0, ci = 0, del = false;
+const typedEl = document.getElementById('typed');
+(function typeLoop() {
+  const w = words[wi];
+  typedEl.textContent = w.slice(0, del ? ci-- : ci++);
+  let delay = del ? 35 : 80;
+  if (!del && ci > w.length) { del = true; delay = 1400; }
+  else if (del && ci < 0) { del = false; ci = 0; wi = (wi + 1) % words.length; delay = 300; }
+  setTimeout(typeLoop, delay);
+})();
+
+// ============================================================================
+// 2. EXPANSIVE 56x56 ARCHIPELAGO TERRAIN & ROAD NETWORK GRAPH
+// ============================================================================
+const GRID_SIZE = 56;
+// Terrain types: 0 = deep sea, 1 = shallow turquoise reef, 2 = sandy shore,
+// 3 = lush meadow, 4 = highland plateau, 5 = cobblestone road, 6 = stone bridge, 7 = plaza marble
+const terrain = Array.from({ length: GRID_SIZE }, () => new Uint8Array(GRID_SIZE));
+const elevation = Array.from({ length: GRID_SIZE }, () => new Float32Array(GRID_SIZE));
+
+function generateTerrain() {
+  const islands = [
+    { cx: 28, cy: 28, rx: 11.5, ry: 11.5, h: 0.45 }, // Central Citadel
+    { cx: 27, cy: 9,  rx: 9.5,  ry: 7.5,  h: 0.85 }, // Northern Cliffside Gallery
+    { cx: 9,  cy: 27, rx: 8.5,  ry: 9.5,  h: 0.35 }, // Western River Valley Foundry
+    { cx: 47, cy: 25, rx: 8.5,  ry: 9.0,  h: 0.95 }, // Eastern Terraced Peak Observatory
+    { cx: 26, cy: 46, rx: 9.5,  ry: 8.0,  h: 0.40 }, // Southern Guildhall Gardens
+    { cx: 47, cy: 47, rx: 7.5,  ry: 7.5,  h: 0.32 }  // Glasshouse Botanical Island
+  ];
+
+  for (let y = 0; y < GRID_SIZE; y++) {
+    for (let x = 0; x < GRID_SIZE; x++) {
+      let maxVal = 0;
+      let topElev = 0;
+      // Organic coastline wobble
+      const wobble = Math.sin(x * 0.38) * Math.cos(y * 0.38) * 0.11 + Math.sin((x + y) * 0.22) * 0.07;
+
+      for (const isl of islands) {
+        const dx = (x - isl.cx) / isl.rx;
+        const dy = (y - isl.cy) / isl.ry;
+        const d = Math.hypot(dx, dy);
+        const val = Math.max(0, 1.18 - d + wobble);
+        if (val > maxVal) {
+          maxVal = val;
+          topElev = isl.h * Math.min(1, val * 1.1);
+        }
+      }
+
+      if (maxVal < 0.22) {
+        terrain[y][x] = 0; // Deep sea
+        elevation[y][x] = 0;
+      } else if (maxVal < 0.36) {
+        terrain[y][x] = 1; // Turquoise reef
+        elevation[y][x] = 0.05;
+      } else if (maxVal < 0.46) {
+        terrain[y][x] = 2; // Sandy shore
+        elevation[y][x] = 0.16;
+      } else if (topElev > 0.68 && maxVal > 0.62) {
+        terrain[y][x] = 4; // Highland plateau
+        elevation[y][x] = 0.55;
+      } else {
+        terrain[y][x] = 3; // Lush meadow
+        elevation[y][x] = 0.26;
+      }
+    }
+  }
+}
+generateTerrain();
+
+// Winding Multi-Waypoint Cobblestone Highways connecting the Central Citadel to all 5 outer districts
+// Hub at (28, 28)
+const ROAD_PATHS = {
+  // 0 <-> 1 (Atrium to Northern Gallery via scenic S-curve & Northern Viaduct Bridge)
+  '0-1': [
+    [28, 28], [28, 24], [30, 21], [30, 18], [28, 15], [26, 12], [27, 9]
+  ],
+  // 0 <-> 2 (Atrium to Western Foundry via Western River Bridge & valley bend)
+  '0-2': [
+    [28, 28], [24, 28], [21, 30], [18, 30], [15, 28], [12, 26], [9, 27]
+  ],
+  // 0 <-> 3 (Atrium to Eastern Observatory via Eastern Gorge Bridge & switchback ascent)
+  '0-3': [
+    [28, 28], [32, 28], [35, 26], [38, 26], [41, 28], [44, 27], [47, 25]
+  ],
+  // 0 <-> 4 (Atrium to Southern Guildhall via South Canal Bridge & garden avenue)
+  '0-4': [
+    [28, 28], [28, 32], [26, 35], [26, 38], [28, 41], [27, 44], [26, 46]
+  ],
+  // 4 <-> 5 (Southern Guildhall to Glasshouse Conservatory Island via Grand Stone Causeway)
+  '4-5': [
+    [26, 46], [30, 47], [34, 48], [38, 48], [41, 46], [44, 46], [47, 47]
+  ],
+  // 3 <-> 5 (Eastern Observatory to Glasshouse Island via East Sea Viaduct)
+  '3-5': [
+    [47, 25], [48, 29], [49, 33], [48, 37], [46, 41], [46, 44], [47, 47]
+  ]
+};
+
+// Graph adjacency for shortest route computation between any two districts
+const GRAPH = {
+  0: [1, 2, 3, 4],
+  1: [0],
+  2: [0],
+  3: [0, 5],
+  4: [0, 5],
+  5: [3, 4]
+};
+
+function getSegmentWaypoints(a, b) {
+  if (ROAD_PATHS[`${a}-${b}`]) return ROAD_PATHS[`${a}-${b}`];
+  if (ROAD_PATHS[`${b}-${a}`]) return [...ROAD_PATHS[`${b}-${a}`]].reverse();
+  return [[DISTRICTS[a].x, DISTRICTS[a].y], [DISTRICTS[b].x, DISTRICTS[b].y]];
+}
+
+function findFullRoute(startId, endId) {
+  if (startId === endId) return [[DISTRICTS[endId].x, DISTRICTS[endId].y]];
+  // BFS over district graph
+  const queue = [[startId]];
+  const visited = new Set([startId]);
+  let districtChain = [startId, endId];
+
+  while (queue.length) {
+    const path = queue.shift();
+    const node = path[path.length - 1];
+    if (node === endId) {
+      districtChain = path;
+      break;
+    }
+    for (const next of GRAPH[node]) {
+      if (!visited.has(next)) {
+        visited.add(next);
+        queue.push([...path, next]);
+      }
+    }
+  }
+
+  const fullPts = [];
+  for (let i = 0; i < districtChain.length - 1; i++) {
+    const seg = getSegmentWaypoints(districtChain[i], districtChain[i + 1]);
+    if (i > 0) seg.shift();
+    fullPts.push(...seg);
+  }
+  return fullPts;
+}
+
+// Carve roads & stone bridges onto the terrain grid + record lantern & bridge positions
+const lanterns = [];
+const bridgeTiles = new Set();
+
+function carveRoads() {
+  Object.values(ROAD_PATHS).forEach(pts => {
+    for (let i = 0; i < pts.length - 1; i++) {
+      const [x0, y0] = pts[i];
+      const [x1, y1] = pts[i + 1];
+      const steps = Math.max(Math.abs(x1 - x0), Math.abs(y1 - y0));
+      for (let s = 0; s <= steps; s++) {
+        const t = steps === 0 ? 0 : s / steps;
+        const gx = Math.round(x0 + (x1 - x0) * t);
+        const gy = Math.round(y0 + (y1 - y0) * t);
+        if (gx >= 0 && gx < GRID_SIZE && gy >= 0 && gy < GRID_SIZE) {
+          const prev = terrain[gy][gx];
+          if (prev === 0 || prev === 1) {
+            terrain[gy][gx] = 6; // Arched stone bridge over water
+            elevation[gy][gx] = 0.28;
+            bridgeTiles.add(`${gx},${gy}`);
+          } else if (prev !== 7) {
+            terrain[gy][gx] = 5; // Cobblestone highway
+            elevation[gy][gx] = Math.max(0.26, elevation[gy][gx]);
+          }
+        }
+      }
+      // Place wrought-iron street lanterns at road bends
+      if (i > 0) {
+        lanterns.push({ x: x0 + 0.65, y: y0 - 0.65 });
+      }
+    }
+  });
+
+  // Carve circular marble plazas around each district center
+  DISTRICTS.forEach(d => {
+    for (let dy = -2; dy <= 2; dy++) {
+      for (let dx = -2; dx <= 2; dx++) {
+        if (Math.hypot(dx, dy) <= 2.3) {
+          const gx = d.x + dx;
+          const gy = d.y + dy;
+          if (gx >= 0 && gx < GRID_SIZE && gy >= 0 && gy < GRID_SIZE) {
+            terrain[gy][gx] = 7;
+            elevation[gy][gx] = d.id === 1 ? 0.55 : d.id === 3 ? 0.55 : 0.28;
+          }
+        }
+      }
+    }
+  });
+}
+carveRoads();
+
+// Generate Scenic Foliage & Coastal Rocks (avoiding roads & plazas)
+const props = [];
+function populateScenery() {
+  let seed = 42;
+  const rand = () => {
+    seed = (seed * 1664525 + 1013904223) % 4294967296;
+    return seed / 4294967296;
+  };
+
+  for (let y = 2; y < GRID_SIZE - 2; y++) {
+    for (let x = 2; x < GRID_SIZE - 2; x++) {
+      const t = terrain[y][x];
+      if (t !== 3 && t !== 4) continue;
+
+      // Keep clear of district building footprints
+      let nearDistrict = false;
+      for (const d of DISTRICTS) {
+        if (Math.hypot(x - d.x, y - d.y) < 3.6) {
+          nearDistrict = true;
+          break;
+        }
+      }
+      if (nearDistrict) continue;
+
+      // Keep clear of roads
+      let nearRoad = false;
+      for (let oy = -1; oy <= 1; oy++) {
+        for (let ox = -1; ox <= 1; ox++) {
+          const nt = terrain[y + oy]?.[x + ox];
+          if (nt === 5 || nt === 6 || nt === 7) nearRoad = true;
+        }
+      }
+      if (nearRoad) continue;
+
+      const r = rand();
+      if (r < 0.16) {
+        const type = (y < 16 || x > 40) ? 'cypress' : (r < 0.09 ? 'oak' : 'shrub');
+        props.push({
+          x: x + (rand() - 0.5) * 0.4,
+          y: y + (rand() - 0.5) * 0.4,
+          type,
+          scale: 0.8 + rand() * 0.45
+        });
+      }
+    }
+  }
+}
+populateScenery();
+
+// ============================================================================
+// 3. CAMERA, TRAVELER COURIER & INTERACTION STATE
+// ============================================================================
+const canvas = document.getElementById('world');
+const ctx = canvas.getContext('2d');
+const miniCanvas = document.getElementById('minimap');
+const mctx = miniCanvas.getContext('2d');
+
+let W = innerWidth;
+let H = innerHeight;
+
+const TILE_W = 54;
+const TILE_H = 27;
+
+const cam = {
+  x: 0,
+  y: 0,
+  targetX: 0,
+  targetY: 0,
+  zoom: 1.05,
+  targetZoom: 1.05,
+  overview: false,
+  dragging: false,
+  dragStartX: 0,
+  dragStartY: 0,
+  camStartX: 0,
+  camStartY: 0,
+  freePan: false
+};
+
+// Traveler carriage/orb state
+const traveler = {
+  x: DISTRICTS[0].x,
+  y: DISTRICTS[0].y,
+  waypoints: [],
+  segIndex: 0,
+  segProgress: 0,
+  moving: false,
+  totalLength: 0,
+  traveledLength: 0,
+  speed: 8.5 // world tiles per second
+};
+
+function worldToScreen(wx, wy, wz = 0) {
+  const isoX = (wx - wy) * (TILE_W * 0.5);
+  const isoY = (wx + wy) * (TILE_H * 0.5) - wz * 26;
+  return {
+    x: W * 0.5 + (isoX - cam.x) * cam.zoom,
+    y: H * 0.5 + (isoY - cam.y) * cam.zoom
+  };
+}
+
+function worldToIsoRaw(wx, wy, wz = 0) {
+  return {
+    x: (wx - wy) * (TILE_W * 0.5),
+    y: (wx + wy) * (TILE_H * 0.5) - wz * 26
+  };
+}
+
+function focusCameraOnWorld(wx, wy, instant = false) {
+  const raw = worldToIsoRaw(wx, wy, 0.3);
+  // Slight left offset on desktop so the right-hand drawer never obscures the landmark
+  const drawerOffset = (W > 900 && !drawer.classList.contains('collapsed')) ? 130 / cam.targetZoom : 0;
+  cam.targetX = raw.x + drawerOffset;
+  cam.targetY = raw.y;
+  if (instant) {
+    cam.x = cam.targetX;
+    cam.y = cam.targetY;
+  }
+}
+
+// Activate UI Section
+function activateDistrictUI(idx) {
+  activeDistrict = idx;
+  const d = DISTRICTS[idx];
+  document.getElementById('drawerKicker').textContent = `District ${d.code} • ${d.subtitle}`;
+  document.querySelectorAll('.sec').forEach((s, k) => s.classList.toggle('active', k === idx));
+  [...dock.children].forEach((b, k) => b.classList.toggle('active', k === idx));
+  document.getElementById('drawerBody').scrollTop = 0;
+
+  if (idx === 0 && !countedStats) {
+    countedStats = true;
+    document.querySelectorAll('[data-count]').forEach(el => {
+      const to = +el.dataset.count;
+      const plus = el.hasAttribute('data-plus');
+      let n = 0;
+      const timer = setInterval(() => {
+        n++;
+        el.textContent = n + (n === to && plus ? '+' : '');
+        if (n >= to) clearInterval(timer);
+      }, Math.max(40, 900 / to));
+    });
+  }
+
+  if (idx === 3) {
+    setTimeout(() => {
+      document.querySelectorAll('.bar i').forEach(b => b.style.width = b.dataset.w + '%');
+    }, 150);
+  }
+}
+
+// Travel along the cobblestone road network to a destination district
+const travelBanner = document.getElementById('travelBanner');
+const travelText = document.getElementById('travelText');
+const travelBar = document.getElementById('travelBar');
+
+function travelToDistrict(idx) {
+  idx = (idx + DISTRICTS.length) % DISTRICTS.length;
+  cam.overview = false;
+  cam.freePan = false;
+  document.getElementById('overviewBtn').classList.remove('active');
+  cam.targetZoom = 1.12;
+
+  activateDistrictUI(idx);
+  setDrawerOpen(true);
+
+  const dest = DISTRICTS[idx];
+  const distToDest = Math.hypot(traveler.x - dest.x, traveler.y - dest.y);
+
+  if (distToDest < 0.8) {
+    traveler.x = dest.x;
+    traveler.y = dest.y;
+    traveler.moving = false;
+    travelBanner.classList.remove('show');
+    focusCameraOnWorld(dest.x, dest.y);
+    return;
+  }
+
+  // Find nearest district to current traveler position as route start
+  let nearestId = 0;
+  let bestD = Infinity;
+  DISTRICTS.forEach(d => {
+    const dist = Math.hypot(traveler.x - d.x, traveler.y - d.y);
+    if (dist < bestD) { bestD = dist; nearestId = d.id; }
+  });
+
+  const route = findFullRoute(nearestId, idx);
+  // Prepend exact current traveler position so transition is seamless
+  route[0] = [traveler.x, traveler.y];
+
+  let totalLen = 0;
+  for (let i = 0; i < route.length - 1; i++) {
+    totalLen += Math.hypot(route[i + 1][0] - route[i][0], route[i + 1][1] - route[i][1]);
+  }
+
+  traveler.waypoints = route;
+  traveler.segIndex = 0;
+  traveler.segProgress = 0;
+  traveler.totalLength = Math.max(0.1, totalLen);
+  traveler.traveledLength = 0;
+  traveler.moving = true;
+
+  travelText.textContent = `Journeying to ${dest.code} ${dest.name}...`;
+  travelBar.style.width = '0%';
+  travelBanner.classList.add('show');
+}
+
+document.querySelectorAll('[data-go]').forEach(btn => {
+  btn.onclick = () => travelToDistrict(+btn.dataset.go);
+});
+document.getElementById('brandBtn').onclick = () => travelToDistrict(0);
+
+// Camera HUD Controls
+document.getElementById('zoomInBtn').onclick = () => {
+  cam.overview = false;
+  document.getElementById('overviewBtn').classList.remove('active');
+  cam.targetZoom = Math.min(2.1, cam.targetZoom * 1.22);
+};
+
+document.getElementById('zoomOutBtn').onclick = () => {
+  cam.targetZoom = Math.max(0.42, cam.targetZoom * 0.82);
+};
+
+document.getElementById('overviewBtn').onclick = function () {
+  cam.overview = !cam.overview;
+  this.classList.toggle('active', cam.overview);
+  if (cam.overview) {
+    cam.freePan = true;
+    const center = worldToIsoRaw(28, 28, 0);
+    cam.targetX = center.x;
+    cam.targetY = center.y;
+    cam.targetZoom = Math.min(W, H) / 1450;
+  } else {
+    cam.freePan = false;
+    cam.targetZoom = 1.1;
+    focusCameraOnWorld(traveler.x, traveler.y);
+  }
+};
+
+// Keyboard Navigation
+addEventListener('keydown', e => {
+  if (/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) return;
+  if (e.key === 'ArrowRight' || e.key === 'ArrowDown') travelToDistrict(activeDistrict + 1);
+  if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') travelToDistrict(activeDistrict - 1);
+});
+
+// Pointer Drag-to-Pan & Landmark Click Detection
+let pointerDownPos = { x: 0, y: 0 };
+const clickableLandmarks = []; // Populated each frame with screen bounding circles
+
+canvas.addEventListener('pointerdown', e => {
+  cam.dragging = true;
+  pointerDownPos = { x: e.clientX, y: e.clientY };
+  cam.dragStartX = e.clientX;
+  cam.dragStartY = e.clientY;
+  cam.camStartX = cam.targetX;
+  cam.camStartY = cam.targetY;
+});
+
+addEventListener('pointermove', e => {
+  if (!cam.dragging) return;
+  const dx = e.clientX - cam.dragStartX;
+  const dy = e.clientY - cam.dragStartY;
+  if (Math.hypot(dx, dy) > 5) {
+    cam.freePan = true;
+    cam.targetX = cam.camStartX - dx / cam.zoom;
+    cam.targetY = cam.camStartY - dy / cam.zoom;
+  }
+});
+
+addEventListener('pointerup', e => {
+  if (!cam.dragging) return;
+  cam.dragging = false;
+  const moveDist = Math.hypot(e.clientX - pointerDownPos.x, e.clientY - pointerDownPos.y);
+  if (moveDist < 6) {
+    // Check if user clicked a 3D landmark or Gallery pavilion
+    for (let i = clickableLandmarks.length - 1; i >= 0; i--) {
+      const hit = clickableLandmarks[i];
+      if (Math.hypot(e.clientX - hit.sx, e.clientY - hit.sy) <= hit.r) {
+        if (hit.type === 'district') {
+          travelToDistrict(hit.id);
+        } else if (hit.type === 'project') {
+          travelToDistrict(1);
+          selectProject(hit.id);
+        }
+        break;
+      }
+    }
+  }
+});
+
+canvas.addEventListener('wheel', e => {
+  e.preventDefault();
+  cam.overview = false;
+  document.getElementById('overviewBtn').classList.remove('active');
+  const factor = e.deltaY < 0 ? 1.12 : 0.89;
+  cam.targetZoom = Math.max(0.4, Math.min(2.2, cam.targetZoom * factor));
+}, { passive: false });
+
+// Interactive Radar Mini-Map Click
+miniCanvas.addEventListener('click', e => {
+  const rect = miniCanvas.getBoundingClientRect();
+  const wx = ((e.clientX - rect.left) / rect.width) * GRID_SIZE;
+  const wy = ((e.clientY - rect.top) / rect.height) * GRID_SIZE;
+  // Find nearest district to clicked point on mini-map
+  let best = 0, minD = Infinity;
+  DISTRICTS.forEach(d => {
+    const dist = Math.hypot(wx - d.x, wy - d.y);
+    if (dist < minD) { minD = dist; best = d.id; }
+  });
+  travelToDistrict(best);
+});
+
+// ============================================================================
+// 4. MULTI-TIERED 3D ISOMETRIC ARCHITECTURAL PRIMITIVES
+// ============================================================================
+function drawIsoPrism(wx, wy, wz, dx, dy, dz, topCol, leftCol, rightCol, strokeCol = null) {
+  const p000 = worldToScreen(wx - dx * 0.5, wy - dy * 0.5, wz);
+  const p100 = worldToScreen(wx + dx * 0.5, wy - dy * 0.5, wz);
+  const p110 = worldToScreen(wx + dx * 0.5, wy + dy * 0.5, wz);
+  const p010 = worldToScreen(wx - dx * 0.5, wy + dy * 0.5, wz);
+
+  const p001 = worldToScreen(wx - dx * 0.5, wy - dy * 0.5, wz + dz);
+  const p101 = worldToScreen(wx + dx * 0.5, wy - dy * 0.5, wz + dz);
+  const p111 = worldToScreen(wx + dx * 0.5, wy + dy * 0.5, wz + dz);
+  const p011 = worldToScreen(wx - dx * 0.5, wy + dy * 0.5, wz + dz);
+
+  // Left-facing wall (south-west face)
+  ctx.beginPath();
+  ctx.moveTo(p010.x, p010.y);
+  ctx.lineTo(p110.x, p110.y);
+  ctx.lineTo(p111.x, p111.y);
+  ctx.lineTo(p011.x, p011.y);
+  ctx.closePath();
+  ctx.fillStyle = leftCol;
+  ctx.fill();
+  if (strokeCol) { ctx.strokeStyle = strokeCol; ctx.lineWidth = 0.7; ctx.stroke(); }
+
+  // Right-facing wall (south-east face)
+  ctx.beginPath();
+  ctx.moveTo(p110.x, p110.y);
+  ctx.lineTo(p100.x, p100.y);
+  ctx.lineTo(p101.x, p101.y);
+  ctx.lineTo(p111.x, p111.y);
+  ctx.closePath();
+  ctx.fillStyle = rightCol;
+  ctx.fill();
+  if (strokeCol) { ctx.strokeStyle = strokeCol; ctx.lineWidth = 0.7; ctx.stroke(); }
+
+  // Top roof/terrace face
+  ctx.beginPath();
+  ctx.moveTo(p001.x, p001.y);
+  ctx.lineTo(p101.x, p101.y);
+  ctx.lineTo(p111.x, p111.y);
+  ctx.lineTo(p011.x, p011.y);
+  ctx.closePath();
+  ctx.fillStyle = topCol;
+  ctx.fill();
+  if (strokeCol) { ctx.strokeStyle = strokeCol; ctx.lineWidth = 0.7; ctx.stroke(); }
+}
+
+function drawIsoPyramid(wx, wy, wz, dx, dy, dz, leftCol, rightCol, apexCol = null) {
+  const p00 = worldToScreen(wx - dx * 0.5, wy - dy * 0.5, wz);
+  const p10 = worldToScreen(wx + dx * 0.5, wy - dy * 0.5, wz);
+  const p11 = worldToScreen(wx + dx * 0.5, wy + dy * 0.5, wz);
+  const p01 = worldToScreen(wx - dx * 0.5, wy + dy * 0.5, wz);
+  const apex = worldToScreen(wx, wy, wz + dz);
+
+  // Front-left slope
+  ctx.beginPath();
+  ctx.moveTo(p01.x, p01.y);
+  ctx.lineTo(p11.x, p11.y);
+  ctx.lineTo(apex.x, apex.y);
+  ctx.closePath();
+  ctx.fillStyle = leftCol;
+  ctx.fill();
+
+  // Front-right slope
+  ctx.beginPath();
+  ctx.moveTo(p11.x, p11.y);
+  ctx.lineTo(p10.x, p10.y);
+  ctx.lineTo(apex.x, apex.y);
+  ctx.closePath();
+  ctx.fillStyle = rightCol;
+  ctx.fill();
+
+  // Back-left highlight edge
+  if (apexCol) {
+    ctx.beginPath();
+    ctx.moveTo(p00.x, p00.y);
+    ctx.lineTo(p01.x, p01.y);
+    ctx.lineTo(apex.x, apex.y);
+    ctx.closePath();
+    ctx.fillStyle = apexCol;
+    ctx.fill();
+  }
+}
+
+function drawIsoDome(wx, wy, wz, radius, height, baseCol, highlightCol, finialGold = true) {
+  const base = worldToScreen(wx, wy, wz);
+  const top = worldToScreen(wx, wy, wz + height);
+  const rx = radius * TILE_W * 0.48 * cam.zoom;
+  const ry = Math.max(4, (base.y - top.y));
+
+  // Dome hemisphere
+  ctx.beginPath();
+  ctx.ellipse(base.x, base.y, rx, ry, 0, Math.PI, 0);
+  ctx.closePath();
+  const grad = ctx.createLinearGradient(base.x - rx, top.y, base.x + rx, base.y);
+  grad.addColorStop(0, highlightCol);
+  grad.addColorStop(0.55, baseCol);
+  grad.addColorStop(1, '#1c2624');
+  ctx.fillStyle = grad;
+  ctx.fill();
+
+  // Ribbed architectural meridian lines
+  ctx.strokeStyle = 'rgba(247, 217, 140, 0.38)';
+  ctx.lineWidth = Math.max(0.8, 1.1 * cam.zoom);
+  for (const offset of [-0.45, 0, 0.45]) {
+    ctx.beginPath();
+    ctx.ellipse(base.x, base.y, Math.abs(rx * offset) + 1, ry, 0, Math.PI, 0);
+    ctx.stroke();
+  }
+
+  // Golden cupola finial
+  if (finialGold) {
+    ctx.strokeStyle = '#f7d98c';
+    ctx.lineWidth = Math.max(1.2, 1.8 * cam.zoom);
+    ctx.beginPath();
+    ctx.moveTo(top.x, top.y);
+    ctx.lineTo(top.x, top.y - 10 * cam.zoom);
+    ctx.stroke();
+
+    ctx.fillStyle = '#f7d98c';
+    ctx.beginPath();
+    ctx.arc(top.x, top.y - 11 * cam.zoom, 2.6 * cam.zoom, 0, Math.PI * 2);
+    ctx.fill();
+  }
+}
+
+function drawIsoColumn(wx, wy, wz, height, radius = 0.14) {
+  const b = worldToScreen(wx, wy, wz);
+  const t = worldToScreen(wx, wy, wz + height);
+  const w = Math.max(2, radius * TILE_W * cam.zoom);
+  const grad = ctx.createLinearGradient(b.x - w, b.y, b.x + w, b.y);
+  grad.addColorStop(0, '#f5efe2');
+  grad.addColorStop(0.5, '#d6cbb8');
+  grad.addColorStop(1, '#9c8f7a');
+  ctx.fillStyle = grad;
+  ctx.fillRect(t.x - w * 0.5, t.y, w, b.y - t.y);
+  // Gilded capital
+  ctx.fillStyle = '#d9a74a';
+  ctx.fillRect(t.x - w * 0.7, t.y - 1.5 * cam.zoom, w * 1.4, 2.5 * cam.zoom);
+}
+
+// ============================================================================
+// 5. SIX HYPER-DETAILED ARCHITECTURAL LANDMARKS
+// ============================================================================
+function drawDistrictLandmark(id, time) {
+  const d = DISTRICTS[id];
+  const isSelected = activeDistrict === id;
+  const centerScreen = worldToScreen(d.x, d.y, 1.3);
+
+  clickableLandmarks.push({
+    type: 'district',
+    id,
+    sx: centerScreen.x,
+    sy: centerScreen.y,
+    r: 56 * cam.zoom
+  });
+
+  // Ground ambient occlusion shadow
+  const groundPt = worldToScreen(d.x, d.y, elevation[d.y][d.x]);
+  ctx.save();
+  ctx.fillStyle = 'rgba(5, 10, 14, 0.38)';
+  ctx.beginPath();
+  ctx.ellipse(groundPt.x, groundPt.y + 4 * cam.zoom, 78 * cam.zoom, 39 * cam.zoom, 0, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.restore();
+
+  const baseZ = elevation[d.y][d.x];
+
+  if (id === 0) {
+    // 01 ATRIUM (Central Citadel — Grand Tiered Marble Rotunda & Cascading Fountain)
+    drawIsoPrism(d.x, d.y, baseZ, 3.6, 3.6, 0.22, '#ede4d3', '#cfc2ab', '#aba08b', '#8f7d62');
+    drawIsoPrism(d.x, d.y, baseZ + 0.22, 2.8, 2.8, 0.22, '#f5efe2', '#d8ccb8', '#b5a893');
+    // Colonnade portico columns
+    const colOffsets = [[-1.1, 1.1], [-0.4, 1.1], [0.4, 1.1], [1.1, 1.1], [1.1, 0.4], [1.1, -0.4], [1.1, -1.1]];
+    colOffsets.forEach(([ox, oy]) => drawIsoColumn(d.x + ox, d.y + oy, baseZ + 0.44, 0.85, 0.13));
+    // Upper entablature & copper-gold rotunda dome
+    drawIsoPrism(d.x, d.y, baseZ + 1.29, 2.4, 2.4, 0.22, '#f5efe2', '#d4c6b0', '#a89a84', '#d9a74a');
+    drawIsoDome(d.x, d.y, baseZ + 1.51, 1.05, 1.1, '#2d7a70', '#63c7ba', true);
+    // Cascading turquoise courtyard fountain in front
+    drawIsoPrism(d.x + 1.5, d.y + 1.5, baseZ + 0.05, 0.9, 0.9, 0.16, '#48c9b9', '#cfc2ab', '#aba08b');
+  } else if (id === 1) {
+    // 02 GALLERY (Northern Cliffside — Neoclassical Exhibition Palace + 3 Clickable Project Pavilions)
+    drawIsoPrism(d.x, d.y - 0.5, baseZ, 4.2, 2.4, 0.25, '#ede4d3', '#cfc2ab', '#aba08b');
+    // Main gallery hall with skylight roof
+    drawIsoPrism(d.x, d.y - 0.5, baseZ + 0.25, 3.6, 1.9, 1.05, '#3b5366', '#e8decb', '#bfb39e', '#8c7b65');
+    // Skylight glass ridge
+    drawIsoPrism(d.x, d.y - 0.5, baseZ + 1.3, 2.6, 0.8, 0.22, '#7ce0f5', '#4b8fa6', '#33677a');
+    // Front colonnade
+    for (let cx = -1.4; cx <= 1.4; cx += 0.7) {
+      drawIsoColumn(d.x + cx, d.y + 0.45, baseZ + 0.25, 0.95, 0.11);
+    }
+    // 3 Outdoor Exhibition Plinths (Interactive for the 3 Projects!)
+    const plinthColors = ['#d97b38', '#48b8d0', '#58c97b'];
+    [-1.3, 0, 1.3].forEach((px, idx) => {
+      const wx = d.x + px;
+      const wy = d.y + 1.45;
+      const activeP = activeProject === idx;
+      const lift = activeP ? 0.22 + Math.sin(time * 4) * 0.06 : 0.05;
+      drawIsoPrism(wx, wy, baseZ, 0.72, 0.72, 0.24, '#f5efe2', '#cfc2ab', '#9e927d');
+      drawIsoPrism(wx, wy, baseZ + 0.24 + lift, 0.44, 0.44, 0.44, plinthColors[idx], '#2a3742', '#1a232b', activeP ? '#f7d98c' : null);
+
+      const pScr = worldToScreen(wx, wy, baseZ + 0.6);
+      clickableLandmarks.push({
+        type: 'project',
+        id: idx,
+        sx: pScr.x,
+        sy: pScr.y,
+        r: 22 * cam.zoom
+      });
+    });
+  } else if (id === 2) {
+    // 03 FOUNDRY (Western River Valley — Craftsman Workshop, Smokestack, Spinning Waterwheel & 4 Forge Bays)
+    drawIsoPrism(d.x, d.y, baseZ, 3.8, 3.2, 0.2, '#b5a795', '#8c7e6d', '#6e6254');
+    // Main timber & stone workshop with sawtooth roof
+    drawIsoPrism(d.x - 0.3, d.y - 0.3, baseZ + 0.2, 2.4, 2.0, 0.95, '#594233', '#9e533b', '#753927');
+    drawIsoPyramid(d.x - 0.3, d.y - 0.3, baseZ + 1.15, 2.4, 2.0, 0.55, '#b86246', '#7d3e2a', '#d9a74a');
+    // Tall brick-and-stone smokestack with animated smoke puffs
+    drawIsoPrism(d.x - 1.1, d.y - 1.0, baseZ + 0.2, 0.55, 0.55, 1.95, '#403834', '#8c4430', '#632e20');
+    for (let s = 0; s < 3; s++) {
+      const cycle = (time * 0.7 + s * 0.33) % 1;
+      const puffPt = worldToScreen(d.x - 1.1 + cycle * 0.5, d.y - 1.0 - cycle * 0.3, baseZ + 2.2 + cycle * 1.1);
+      ctx.fillStyle = `rgba(235, 230, 222, ${(1 - cycle) * 0.45})`;
+      ctx.beginPath();
+      ctx.arc(puffPt.x, puffPt.y, (4 + cycle * 9) * cam.zoom, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    // 4 Glowing Forge Bays corresponding to Process Steps 01-04
+    const bayCoords = [[-1.1, 1.15], [-0.3, 1.15], [0.5, 1.15], [1.25, 0.5]];
+    bayCoords.forEach(([bx, by], idx) => {
+      const isStep = activeStep === idx;
+      drawIsoPrism(
+        d.x + bx, d.y + by, baseZ + 0.2, 0.58, 0.58, isStep ? 0.55 : 0.36,
+        isStep ? '#f7d98c' : '#857766',
+        isStep ? '#e07a38' : '#635749',
+        isStep ? '#a84e1b' : '#473e34'
+      );
+    });
+  } else if (id === 3) {
+    // 04 OBSERVATORY (Eastern Terraced Peak — Brass Astronomical Dome + 4 Rising Skill Obelisks)
+    drawIsoPrism(d.x, d.y, baseZ, 3.8, 3.8, 0.22, '#e8decb', '#c4b69f', '#9c8f7a');
+    drawIsoPrism(d.x - 0.3, d.y - 0.3, baseZ + 0.22, 2.2, 2.2, 0.85, '#f2eadc', '#cfc2ab', '#a69882');
+    // Brass astronomical dome with telescope slit
+    drawIsoDome(d.x - 0.3, d.y - 0.3, baseZ + 1.07, 1.0, 1.05, '#b8862d', '#f7d98c', true);
+
+    // 4 Tiered Skill Obelisks (Design 95%, Front-end 90%, Performance 85%, Responsive 98%)
+    const skills = [
+      { ox: 1.25, oy: -1.1, pct: 0.95, col: '#5ce0d2' },
+      { ox: 1.25, oy: -0.2, pct: 0.90, col: '#f7d98c' },
+      { ox: 1.25, oy: 0.7,  pct: 0.85, col: '#e88b5a' },
+      { ox: 0.35, oy: 1.25, pct: 0.98, col: '#7ae89b' }
+    ];
+    const mult = activeDistrict === 3 ? Math.max(0.45, skillAnimProgress) : 0.55;
+    skills.forEach(sk => {
+      const h = (0.5 + sk.pct * 1.45) * mult;
+      drawIsoPrism(d.x + sk.ox, d.y + sk.oy, baseZ + 0.22, 0.48, 0.48, h, sk.col, '#cfc2ab', '#9c8f7a', '#d9a74a');
+      drawIsoPyramid(d.x + sk.ox, d.y + sk.oy, baseZ + 0.22 + h, 0.48, 0.48, 0.32, '#f7d98c', '#b8862d');
+    });
+  } else if (id === 4) {
+    // 05 GUILDHALL (Southern Gardens — Steep Gabled Hall, Bell Tower & 3 Service Wings)
+    drawIsoPrism(d.x, d.y, baseZ, 3.8, 3.4, 0.2, '#e3d8c5', '#bfb39e', '#998d79');
+    // Main steep-roofed guildhall
+    drawIsoPrism(d.x, d.y - 0.4, baseZ + 0.2, 2.8, 1.6, 0.85, '#7a332e', '#ede4d3', '#c4b69f');
+    drawIsoPyramid(d.x, d.y - 0.4, baseZ + 1.05, 2.95, 1.75, 0.75, '#9e3f38', '#662420', '#d9a74a');
+    // Courtyard Bell Tower
+    drawIsoPrism(d.x - 1.25, d.y + 0.9, baseZ + 0.2, 0.65, 0.65, 1.55, '#f5efe2', '#cfc2ab', '#9e927d');
+    drawIsoPyramid(d.x - 1.25, d.y + 0.9, baseZ + 1.75, 0.72, 0.72, 0.55, '#d9a74a', '#9c711e');
+    // 3 Service Wing Pavilions
+    [-0.4, 0.45, 1.3].forEach(wx => {
+      drawIsoPrism(d.x + wx, d.y + 0.95, baseZ + 0.2, 0.65, 0.75, 0.58, '#4a6b5d', '#e8decb', '#b8ab96');
+    });
+  } else if (id === 5) {
+    // 06 CONSERVATORY (Glasshouse Island — Victorian-Baroque Iron & Glass Botanical Dome + Signal Beacon)
+    drawIsoPrism(d.x, d.y, baseZ, 3.6, 3.6, 0.22, '#e8decb', '#bfb39e', '#968a76');
+    // Botanical glasshouse base & glowing translucent dome
+    drawIsoPrism(d.x - 0.2, d.y - 0.2, baseZ + 0.22, 2.3, 2.3, 0.65, 'rgba(130, 232, 218, 0.68)', 'rgba(84, 189, 176, 0.75)', 'rgba(52, 138, 128, 0.82)', '#f7d98c');
+    drawIsoDome(d.x - 0.2, d.y - 0.2, baseZ + 0.87, 1.1, 1.15, 'rgba(92, 224, 210, 0.72)', 'rgba(214, 252, 247, 0.9)', true);
+    // Signal Lighthouse Tower
+    drawIsoPrism(d.x + 1.15, d.y + 1.15, baseZ + 0.22, 0.6, 0.6, 1.45, '#f5efe2', '#d6cbb8', '#a89a84');
+    const lampPt = worldToScreen(d.x + 1.15, d.y + 1.15, baseZ + 1.85);
+    ctx.fillStyle = '#f7d98c';
+    ctx.beginPath();
+    ctx.arc(lampPt.x, lampPt.y, (5 + Math.sin(time * 5) * 1.5) * cam.zoom, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Animated signal wave when contact form is submitted
+    if (beaconWaveTime > 0) {
+      const waveR = (1 - beaconWaveTime) * 180 * cam.zoom;
+      ctx.strokeStyle = `rgba(92, 224, 210, ${beaconWaveTime})`;
+      ctx.lineWidth = 3 * cam.zoom;
+      ctx.beginPath();
+      ctx.ellipse(lampPt.x, lampPt.y + 20 * cam.zoom, waveR, waveR * 0.5, 0, 0, Math.PI * 2);
+      ctx.stroke();
+    }
+  }
+
+  // Floating Architectural Signpost Plaque above each landmark
+  const labelPt = worldToScreen(d.x, d.y, baseZ + 2.65);
+  const tagText = `${d.code}  ${d.name.toUpperCase()}`;
+  ctx.font = `700 ${Math.max(10, Math.round(11.5 * Math.min(1.25, Math.max(0.75, cam.zoom))))}px "Cinzel", serif`;
+  const tw = ctx.measureText(tagText).width + 20;
+  const th = 22;
+
+  ctx.fillStyle = isSelected ? 'rgba(110, 30, 39, 0.94)' : 'rgba(18, 25, 32, 0.88)';
+  ctx.strokeStyle = isSelected ? '#f7d98c' : 'rgba(217, 167, 74, 0.55)';
+  ctx.lineWidth = isSelected ? 1.5 : 1;
+
+  ctx.beginPath();
+  ctx.roundRect(labelPt.x - tw * 0.5, labelPt.y - th * 0.5, tw, th, 6);
+  ctx.fill();
+  ctx.stroke();
+
+  ctx.fillStyle = isSelected ? '#f7d98c' : '#f5efe2';
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillText(tagText, labelPt.x, labelPt.y + 0.5);
+}
+
+// ============================================================================
+// 6. MAIN ISOMETRIC WORLD RENDERER (PAINTER'S ALGORITHM DEPTH SORT)
+// ============================================================================
+function drawTile(gx, gy, time) {
+  const t = terrain[gy][gx];
+  const elev = elevation[gy][gx];
+  const p0 = worldToScreen(gx - 0.5, gy - 0.5, elev);
+  const p1 = worldToScreen(gx + 0.5, gy - 0.5, elev);
+  const p2 = worldToScreen(gx + 0.5, gy + 0.5, elev);
+  const p3 = worldToScreen(gx - 0.5, gy + 0.5, elev);
+
+  // Quick viewport frustum cull
+  if (p2.x < -80 || p0.x > W + 80 || p2.y < -80 || p0.y > H + 80) return;
+
+  let topColor = '#11303d';
+  if (t === 0) {
+    const shimmer = Math.sin(time * 1.8 + gx * 0.5 + gy * 0.4) * 6;
+    topColor = `rgb(${15 + shimmer}, ${44 + shimmer}, ${58 + shimmer})`;
+  } else if (t === 1) {
+    const shimmer = Math.sin(time * 2.2 + gx * 0.7 - gy * 0.5) * 8;
+    topColor = `rgb(${28 + shimmer}, ${98 + shimmer}, ${106 + shimmer})`;
+  } else if (t === 2) {
+    topColor = '#d6c299'; // Warm coastal sand
+  } else if (t === 3) {
+    const v = ((gx * 7 + gy * 13) % 3) * 4;
+    topColor = `rgb(${58 + v}, ${105 + v}, ${70 + v})`; // Lush meadow grass
+  } else if (t === 4) {
+    const v = ((gx * 5 + gy * 11) % 3) * 4;
+    topColor = `rgb(${74 + v}, ${120 + v}, ${82 + v})`; // Highland grass
+  } else if (t === 5) {
+    topColor = '#8f8679'; // Cobblestone road
+  } else if (t === 6) {
+    topColor = '#c9bca6'; // Stone bridge deck
+  } else if (t === 7) {
+    topColor = '#dfd5c3'; // Marble plaza
+  }
+
+  // Draw cliff/earth thickness side walls for elevated land tiles
+  if (t >= 2) {
+    const drop = elev * 26 * cam.zoom + 8 * cam.zoom;
+    const cliffLeft = t === 6 ? '#7a6f5e' : '#5e503f';
+    const cliffRight = t === 6 ? '#5c5346' : '#453a2d';
+
+    ctx.beginPath();
+    ctx.moveTo(p3.x, p3.y);
+    ctx.lineTo(p2.x, p2.y);
+    ctx.lineTo(p2.x, p2.y + drop);
+    ctx.lineTo(p3.x, p3.y + drop);
+    ctx.closePath();
+    ctx.fillStyle = cliffLeft;
+    ctx.fill();
+
+    ctx.beginPath();
+    ctx.moveTo(p2.x, p2.y);
+    ctx.lineTo(p1.x, p1.y);
+    ctx.lineTo(p1.x, p1.y + drop);
+    ctx.lineTo(p2.x, p2.y + drop);
+    ctx.closePath();
+    ctx.fillStyle = cliffRight;
+    ctx.fill();
+  }
+
+  // Top diamond surface
+  ctx.beginPath();
+  ctx.moveTo(p0.x, p0.y);
+  ctx.lineTo(p1.x, p1.y);
+  ctx.lineTo(p2.x, p2.y);
+  ctx.lineTo(p3.x, p3.y);
+  ctx.closePath();
+  ctx.fillStyle = topColor;
+  ctx.fill();
+
+  // Architectural cobblestone & limestone curb details on roads (t === 5) and bridges (t === 6)
+  if (t === 5 || t === 6) {
+    ctx.strokeStyle = t === 6 ? '#f7d98c' : 'rgba(235, 224, 204, 0.45)';
+    ctx.lineWidth = Math.max(0.8, 1.1 * cam.zoom);
+    ctx.stroke();
+
+    // Individual flagstones inside road tile
+    const c = worldToScreen(gx, gy, elev);
+    ctx.fillStyle = t === 6 ? 'rgba(255,255,255,0.22)' : 'rgba(55, 49, 43, 0.35)';
+    ctx.beginPath();
+    ctx.arc(c.x - 4 * cam.zoom, c.y, 2.2 * cam.zoom, 0, Math.PI * 2);
+    ctx.arc(c.x + 5 * cam.zoom, c.y + 1.5 * cam.zoom, 1.8 * cam.zoom, 0, Math.PI * 2);
+    ctx.fill();
+  }
+}
+
+function drawTreeOrProp(prop) {
+  const gx = Math.round(prop.x);
+  const gy = Math.round(prop.y);
+  const baseZ = elevation[gy]?.[gx] ?? 0.26;
+  const pt = worldToScreen(prop.x, prop.y, baseZ);
+  if (pt.x < -60 || pt.x > W + 60 || pt.y < -60 || pt.y > H + 60) return;
+
+  const s = prop.scale * cam.zoom;
+  // Soft shadow
+  ctx.fillStyle = 'rgba(8, 15, 18, 0.3)';
+  ctx.beginPath();
+  ctx.ellipse(pt.x + 3 * s, pt.y + 2 * s, 9 * s, 4.5 * s, 0, 0, Math.PI * 2);
+  ctx.fill();
+
+  if (prop.type === 'cypress') {
+    // Trunk
+    ctx.fillStyle = '#4a3525';
+    ctx.fillRect(pt.x - 1.5 * s, pt.y - 6 * s, 3 * s, 6 * s);
+    // Tall conical cypress foliage
+    ctx.fillStyle = '#265236';
+    ctx.beginPath();
+    ctx.moveTo(pt.x - 6 * s, pt.y - 5 * s);
+    ctx.lineTo(pt.x, pt.y - 28 * s);
+    ctx.lineTo(pt.x + 6 * s, pt.y - 5 * s);
+    ctx.closePath();
+    ctx.fill();
+  } else if (prop.type === 'oak') {
+    ctx.fillStyle = '#543b28';
+    ctx.fillRect(pt.x - 2 * s, pt.y - 8 * s, 4 * s, 8 * s);
+    ctx.fillStyle = '#336943';
+    ctx.beginPath();
+    ctx.arc(pt.x - 4 * s, pt.y - 12 * s, 7 * s, 0, Math.PI * 2);
+    ctx.arc(pt.x + 4 * s, pt.y - 12 * s, 7 * s, 0, Math.PI * 2);
+    ctx.arc(pt.x, pt.y - 17 * s, 8 * s, 0, Math.PI * 2);
+    ctx.fill();
+  } else {
+    ctx.fillStyle = '#427d4f';
+    ctx.beginPath();
+    ctx.arc(pt.x, pt.y - 4 * s, 5.5 * s, 0, Math.PI * 2);
+    ctx.fill();
+    // Tiny blossom accent
+    ctx.fillStyle = '#f2b866';
+    ctx.beginPath();
+    ctx.arc(pt.x - 2 * s, pt.y - 5 * s, 1.4 * s, 0, Math.PI * 2);
+    ctx.fill();
+  }
+}
+
+function drawLantern(lantern, time) {
+  const gx = Math.min(GRID_SIZE - 1, Math.max(0, Math.round(lantern.x)));
+  const gy = Math.min(GRID_SIZE - 1, Math.max(0, Math.round(lantern.y)));
+  const baseZ = elevation[gy][gx];
+  const b = worldToScreen(lantern.x, lantern.y, baseZ);
+  const t = worldToScreen(lantern.x, lantern.y, baseZ + 0.62);
+  if (b.x < -40 || b.x > W + 40 || b.y < -40 || b.y > H + 40) return;
+
+  // Iron post
+  ctx.strokeStyle = '#24292e';
+  ctx.lineWidth = Math.max(1.2, 2 * cam.zoom);
+  ctx.beginPath();
+  ctx.moveTo(b.x, b.y);
+  ctx.lineTo(t.x, t.y);
+  ctx.stroke();
+
+  // Warm lantern glow
+  const flicker = 0.85 + Math.sin(time * 6 + lantern.x * 3) * 0.15;
+  const r = 14 * cam.zoom * flicker;
+  const grad = ctx.createRadialGradient(t.x, t.y, 1, t.x, t.y, r);
+  grad.addColorStop(0, 'rgba(255, 232, 163, 0.95)');
+  grad.addColorStop(0.4, 'rgba(217, 167, 74, 0.4)');
+  grad.addColorStop(1, 'rgba(217, 167, 74, 0)');
+  ctx.fillStyle = grad;
+  ctx.beginPath();
+  ctx.arc(t.x, t.y, r, 0, Math.PI * 2);
+  ctx.fill();
+}
+
+function drawTraveler(time) {
+  const gx = Math.min(GRID_SIZE - 1, Math.max(0, Math.round(traveler.x)));
+  const gy = Math.min(GRID_SIZE - 1, Math.max(0, Math.round(traveler.y)));
+  const baseZ = elevation[gy][gx];
+  const hover = 0.25 + Math.sin(time * 4.5) * 0.06;
+  const pt = worldToScreen(traveler.x, traveler.y, baseZ + hover);
+  const ground = worldToScreen(traveler.x, traveler.y, baseZ);
+
+  // Ground ring shadow
+  ctx.strokeStyle = 'rgba(247, 217, 140, 0.65)';
+  ctx.lineWidth = 1.5 * cam.zoom;
+  ctx.beginPath();
+  ctx.ellipse(ground.x, ground.y, 12 * cam.zoom, 6 * cam.zoom, 0, 0, Math.PI * 2);
+  ctx.stroke();
+
+  // Golden astrolabe courier sphere
+  const r = 7.5 * cam.zoom;
+  const grad = ctx.createRadialGradient(pt.x - r * 0.3, pt.y - r * 0.3, 1, pt.x, pt.y, r * 2.2);
+  grad.addColorStop(0, '#fff7db');
+  grad.addColorStop(0.45, '#f7d98c');
+  grad.addColorStop(0.75, 'rgba(217, 167, 74, 0.35)');
+  grad.addColorStop(1, 'rgba(217, 167, 74, 0)');
+  ctx.fillStyle = grad;
+  ctx.beginPath();
+  ctx.arc(pt.x, pt.y, r * 2.2, 0, Math.PI * 2);
+  ctx.fill();
+
+  ctx.fillStyle = '#fff5d6';
+  ctx.beginPath();
+  ctx.arc(pt.x, pt.y, r * 0.65, 0, Math.PI * 2);
+  ctx.fill();
+}
+
+// ============================================================================
+// 7. RADAR MINI-MAP RENDERER
+// ============================================================================
+function drawMiniMap() {
+  const mw = miniCanvas.width;
+  const mh = miniCanvas.height;
+  const cell = mw / GRID_SIZE;
+
+  mctx.fillStyle = '#09131a';
+  mctx.fillRect(0, 0, mw, mh);
+
+  for (let y = 0; y < GRID_SIZE; y++) {
+    for (let x = 0; x < GRID_SIZE; x++) {
+      const t = terrain[y][x];
+      if (t === 0) continue;
+      if (t === 1) mctx.fillStyle = '#194e59';
+      else if (t === 2) mctx.fillStyle = '#a69676';
+      else if (t === 3 || t === 4) mctx.fillStyle = '#2d593b';
+      else if (t === 5 || t === 6 || t === 7) mctx.fillStyle = '#d9a74a';
+      mctx.fillRect(x * cell, y * cell, Math.ceil(cell), Math.ceil(cell));
+    }
+  }
+
+  // District markers
+  DISTRICTS.forEach(d => {
+    const mx = d.x * cell;
+    const my = d.y * cell;
+    mctx.fillStyle = d.id === activeDistrict ? '#5ce0d2' : '#f7d98c';
+    mctx.beginPath();
+    mctx.arc(mx, my, d.id === activeDistrict ? 3.8 : 2.6, 0, Math.PI * 2);
+    mctx.fill();
+  });
+
+  // Traveler live beacon
+  const tx = traveler.x * cell;
+  const ty = traveler.y * cell;
+  mctx.strokeStyle = '#ffffff';
+  mctx.lineWidth = 1.5;
+  mctx.beginPath();
+  mctx.arc(tx, ty, 4.5, 0, Math.PI * 2);
+  mctx.stroke();
+}
+
+// ============================================================================
+// 8. ANIMATION LOOP & RESIZE
+// ============================================================================
+function handleResize() {
+  W = canvas.width = innerWidth;
+  H = canvas.height = innerHeight;
+  if (!cam.freePan) focusCameraOnWorld(traveler.x, traveler.y, true);
+}
+addEventListener('resize', handleResize);
+handleResize();
+focusCameraOnWorld(DISTRICTS[0].x, DISTRICTS[0].y, true);
+activateDistrictUI(0);
+
+let lastTime = performance.now();
+
+function animate(now) {
+  const dt = Math.min(0.05, (now - lastTime) / 1000);
+  lastTime = now;
+  const time = now * 0.001;
+
+  // Update Traveler Movement along multi-waypoint cobblestone roads
+  if (traveler.moving && traveler.waypoints.length > 1) {
+    const pA = traveler.waypoints[traveler.segIndex];
+    const pB = traveler.waypoints[traveler.segIndex + 1];
+    const segLen = Math.max(0.001, Math.hypot(pB[0] - pA[0], pB[1] - pA[1]));
+    const stepDist = traveler.speed * dt;
+
+    traveler.segProgress += stepDist / segLen;
+    traveler.traveledLength = Math.min(traveler.totalLength, traveler.traveledLength + stepDist);
+
+    const pct = Math.min(100, Math.round((traveler.traveledLength / traveler.totalLength) * 100));
+    travelBar.style.width = pct + '%';
+
+    if (traveler.segProgress >= 1) {
+      traveler.segIndex++;
+      traveler.segProgress = 0;
+      if (traveler.segIndex >= traveler.waypoints.length - 1) {
+        traveler.x = pB[0];
+        traveler.y = pB[1];
+        traveler.moving = false;
+        travelBanner.classList.remove('show');
+      }
+    } else {
+      traveler.x = pA[0] + (pB[0] - pA[0]) * traveler.segProgress;
+      traveler.y = pA[1] + (pB[1] - pA[1]) * traveler.segProgress;
+    }
+
+    if (!cam.freePan) {
+      focusCameraOnWorld(traveler.x, traveler.y);
+    }
+  }
+
+  // Smoothly animate 3D Observatory skill pillars
+  if (activeDistrict === 3) {
+    skillAnimProgress = Math.min(1, skillAnimProgress + dt * 1.4);
+  } else {
+    skillAnimProgress = Math.max(0.45, skillAnimProgress - dt * 1.4);
+  }
+
+  if (beaconWaveTime > 0) {
+    beaconWaveTime = Math.max(0, beaconWaveTime - dt * 0.45);
+  }
+
+  // Smooth Camera Interpolation
+  cam.x += (cam.targetX - cam.x) * Math.min(1, dt * 6.5);
+  cam.y += (cam.targetY - cam.y) * Math.min(1, dt * 6.5);
+  cam.zoom += (cam.targetZoom - cam.zoom) * Math.min(1, dt * 7.5);
+
+  // Clear Sky & Deep Ocean Backdrop
+  const bgGrad = ctx.createRadialGradient(W * 0.5, H * 0.4, 50, W * 0.5, H * 0.5, Math.max(W, H) * 0.75);
+  bgGrad.addColorStop(0, '#132430');
+  bgGrad.addColorStop(1, '#081017');
+  ctx.fillStyle = bgGrad;
+  ctx.fillRect(0, 0, W, H);
+
+  // Reset clickable hit targets for this frame
+  clickableLandmarks.length = 0;
+
+  // 1. Render Terrain Grid in Painter's Order (back to front)
+  for (let y = 0; y < GRID_SIZE; y++) {
+    for (let x = 0; x < GRID_SIZE; x++) {
+      drawTile(x, y, time);
+    }
+  }
+
+  // 2. Depth-sort all 3D objects (Trees, Lanterns, Landmarks, Traveler) by iso depth (x + y)
+  const renderables = [];
+
+  props.forEach(p => {
+    renderables.push({ depth: p.x + p.y, draw: () => drawTreeOrProp(p) });
+  });
+
+  lanterns.forEach(l => {
+    renderables.push({ depth: l.x + l.y, draw: () => drawLantern(l, time) });
+  });
+
+  DISTRICTS.forEach(d => {
+    renderables.push({ depth: d.x + d.y + 0.2, draw: () => drawDistrictLandmark(d.id, time) });
+  });
+
+  renderables.push({ depth: traveler.x + traveler.y + 0.35, draw: () => drawTraveler(time) });
+
+  renderables.sort((a, b) => a.depth - b.depth);
+  for (const item of renderables) {
+    item.draw();
+  }
+
+  // 3. Render Radar Mini-Map
+  drawMiniMap();
+
+  requestAnimationFrame(animate);
+}
+
+window.onload = function () {
+  requestAnimationFrame(animate);
+};
+</script>
+</body>
+</html>
